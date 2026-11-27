@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Mandato 2075</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Juego de cartas de estrategia política: gobierna de 2020 a 2150 deslizando decisiones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap">
+<!--/HEAD-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--BODY-->
+<div id="app">
+
+  <!-- ============ TÍTULO ============ -->
+  <section id="titulo">
+    <div class="marca">
+      <small>Expediente clasificado · 2020 — 2150</small>
+      <h1>Mandato <span>2075</span></h1>
+      <p>Gobierna una nación desde la pandemia de 2020 hasta el borde del año 2150. Cada carta es un decreto. Cada muerte, un nuevo mandato en el mismo año.</p>
+    </div>
+    <ul class="reglas">
+      <li><span>⇆</span><span><b>Desliza la carta</b> a la izquierda o a la derecha para decidir. Inclínala sin soltar para ver qué medidores se moverán.</span></li>
+      <li><span>⚖</span><span><b>Mantén el equilibrio.</b> Si Ecología, Población, Defensa o Economía llegan a 0% o a 100%, tu mandato termina.</span></li>
+      <li><span>⌛</span><span><b>El tiempo no retrocede.</b> Al morir conservas el año, tus descubrimientos y la trama. Algo raro pasa con el tiempo.</span></li>
+    </ul>
+    <div class="acciones">
+      <button class="btn" id="btn-jugar">Asumir el mando</button>
+      <button class="btn sec" id="btn-nueva" hidden>Empezar desde 2020</button>
+    </div>
+    <div class="finales-box">
+      <h2>Finales descubiertos</h2>
+      <ul id="finales"></ul>
+    </div>
+    <p id="record"></p>
+  </section>
+
+  <!-- ============ JUEGO ============ -->
+  <section id="juego" hidden>
+    <header class="barra-sup">
+      <button class="icono-btn" id="btn-menu" aria-label="Volver al menú">≡</button>
+      <div id="medidores"></div>
+      <button class="icono-btn" id="btn-sonido" aria-label="Activar o silenciar sonido">🔊</button>
+    </header>
+
+    <div class="escena">
+      <p class="etiqueta" id="etiqueta" hidden></p>
+      <p class="texto" id="texto" aria-live="polite"></p>
+      <div class="mesa">
+        <div class="mazo-fondo" aria-hidden="true"></div>
+        <div class="carta" id="carta" tabindex="0" aria-label="Carta de decisión. Usa las flechas izquierda y derecha.">
+          <div class="sello" id="sello"></div>
+          <div class="retrato" id="retrato" aria-hidden="true"></div>
+          <div class="res" id="carta-res">
+            <span class="res-marca" id="res-marca"></span>
+            <p class="res-texto" id="res-texto"></p>
+            <div class="res-cambios" id="res-cambios"></div>
+          </div>
+        </div>
+      </div>
+      <p class="nombre" id="nombre"></p>
+      <div class="controles">
+        <button id="btn-izq" aria-label="Inclinar a la izquierda (pulsa dos veces para decidir)">◀</button>
+        <span id="ayuda">Desliza</span>
+        <button id="btn-der" aria-label="Inclinar a la derecha (pulsa dos veces para decidir)">▶</button>
+      </div>
+    </div>
+
+    <footer class="barra-inf">
+      <div class="fila">
+        <div class="calendario"><span id="fecha"></span><span id="era"></span></div>
+        <div class="mandato-info"><span id="mandato"></span><span id="duracion"></span></div>
+      </div>
+      <div class="fila">
+        <div class="estados" id="estados"></div>
+        <button class="enlace" id="btn-cronica">Crónica</button>
+      </div>
+    </footer>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+    <div class="overlay" id="muerte" hidden>
+      <small>Fin del mandato</small>
+      <h2 id="muerte-titulo"></h2>
+      <p id="muerte-texto"></p>
+      <span class="datos" id="muerte-datos"></span>
+      <div><button class="btn" id="btn-reencarnar">Iniciar nuevo mandato</button></div>
+    </div>
+
+    <div class="overlay" id="final" hidden>
+      <small id="final-tipo"></small>
+      <h2 id="final-nombre"></h2>
+      <p id="final-texto"></p>
+      <span class="datos" id="final-datos"></span>
+      <div><button class="btn" id="btn-final-titulo">Volver al principio</button></div>
+    </div>
+
+    <div class="panel" id="cronica" hidden>
+      <header>
+        <h2>Crónica</h2>
+        <button class="enlace" id="btn-cerrar-cronica">Cerrar</button>
+      </header>
+      <ul id="cronica-lista"></ul>
+    </div>
+  </section>
+
+  <div class="overlay" id="confirmar" hidden>
+    <small>Atención</small>
+    <h2>¿Borrar la línea temporal?</h2>
+    <p>Perderás tu año actual, los mandatos y el avance de la trama. Los finales descubiertos se conservan.</p>
+    <div class="confirmar-acciones">
+      <button class="btn" id="btn-confirmar-si">Empezar en 2020</button>
+      <button class="btn sec" id="btn-confirmar-no">Cancelar</button>
+    </div>
+  </div>
+</div>
+<!--/BODY-->
+<script src="js/personajes.js"></script>
+<script src="js/cartas-historia.js"></script>
+<script src="js/cartas-futuro.js"></script>
+<script src="js/cartas-base.js"></script>
+<script src="js/cartas-trama.js"></script>
+<script src="js/motor.js"></script>
+</body>
+</html>
